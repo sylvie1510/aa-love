@@ -360,6 +360,15 @@ body.ty-on{overflow:hidden}body.ty-on .sticky{display:none}
 /* rule1 28.12.2026 */
 .rule1{font-weight:900;color:var(--pearl)!important;font-size:clamp(20px,2.4vw,24px);line-height:1.5}
 .rule1 b{text-decoration:underline;text-decoration-color:var(--velvet);text-decoration-thickness:5px;text-underline-offset:6px}
+
+.ty-info{width:100%;background:var(--pearl);color:var(--choc);border:2px solid var(--velvet);box-shadow:8px 8px 0 var(--velvet);padding:20px 22px;margin:8px 0 22px;text-align:right;transform:rotate(-.6deg)}
+.ty-row{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1.5px dashed rgba(58,39,28,.25)}
+.ty-row span{flex:none;width:72px;font-size:14px;color:#8a6f5c}
+.ty-row b{font-size:17px;line-height:1.45}
+.ty .ty-info .ty-hint{color:#8a6f5c;font-size:14px;margin:10px 0 12px}
+.ty-nav{display:flex;gap:10px;flex-wrap:wrap}
+.ty-nav a{flex:1;text-align:center;padding:10px 14px;border-radius:999px;border:2px solid var(--choc);color:var(--choc);font-weight:900;text-decoration:none;font-size:15px}
+.ty-nav a:first-child{background:var(--gloss);border-color:transparent;color:#fff}
 </style>
 </head>
 <body>
@@ -615,9 +624,15 @@ body.ty-on{overflow:hidden}body.ty-on .sticky{display:none}
     <img class="hand" src="img/aa-hand.png" alt="אהבה אנונימית">
     <h2>את בפנים.</h2>
     <p>התשלום עבר, והמקום שלך בחדר שמור.</p>
-    <p class="ty-step"><b>עוד צעד קטן:</b> לחצי על הכפתור ושלחי לי את ההודעה שנפתחת. ככה תקבלי ממני הודעה אישית, רק לך, לקראת הערב.</p>
-    <a class="cta" id="tywa" href="https://wa.me/972543252172?text=%D7%94%D7%99%D7%99%20%D7%A1%D7%99%D7%9C%D7%91%D7%99%2C%20%D7%A0%D7%A8%D7%A9%D7%9E%D7%AA%D7%99%20%D7%9C%D7%90.%D7%90.%20%D7%90%D7%94%D7%91%D7%94%20%D7%90%D7%A0%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%AA%20%F0%9F%8D%B7%20%D7%9C%D7%A2%D7%A8%D7%91%20%D7%A9%D7%9C%3A%20" data-card="https://wa.me/972543252172?text=%D7%94%D7%99%D7%99%20%D7%A1%D7%99%D7%9C%D7%91%D7%99%2C%20%D7%A0%D7%A8%D7%A9%D7%9E%D7%AA%D7%99%20%D7%9C%D7%9B%D7%A8%D7%98%D7%99%D7%A1%D7%99%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%90.%D7%90.%20%D7%90%D7%94%D7%91%D7%94%20%D7%90%D7%A0%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%AA%20%F0%9F%8D%B7">לקבל את ההודעה שלי בוואטסאפ</a>
-    <p class="ty-alt">הכפתור לא נפתח? שלחי "נרשמתי" ל־054-3252172</p>
+    <div class="ty-info">
+      <div class="ty-row"><span>איפה</span><b>שבטי ישראל 30, רמת השרון</b></div>
+      <div class="ty-row"><span>מתי</span><b>התכנסות 20:00 · מתחילות 20:30 · מסיימות 22:00</b></div>
+      <div class="ty-row"><span>התאריכים</span><b class="ty-dates">יום ראשון 24.1 · יום שני 15.2 · יום שני 15.3</b></div>
+      <p class="ty-hint" id="tyhint">מגיעה לערב שבחרת בתשלום.</p>
+      <div class="ty-nav"><a href="https://waze.com/ul?q=%D7%A9%D7%91%D7%98%D7%99%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%2030%2C%20%D7%A8%D7%9E%D7%AA%20%D7%94%D7%A9%D7%A8%D7%95%D7%9F&navigate=yes">ניווט בוויז</a><a href="https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%91%D7%98%D7%99%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%2030%2C%20%D7%A8%D7%9E%D7%AA%20%D7%94%D7%A9%D7%A8%D7%95%D7%9F">גוגל מפות</a></div>
+    </div>
+    <p class="ty-step"><b>ועד שניפגש:</b> כתבי לעצמך שאלות. תסכולים. ציפיות ואכזבות. בלי לצנזר ובלי לפלטר. תביאי את עצמך כמו שאת.</p>
+    <p class="ty-alt">כדאי לצלם את המסך הזה, שהפרטים יהיו אצלך.</p>
     <p class="ty-rule">מה שנאמר בחדר, נשאר בחדר.</p>
   </div>
 </div>
@@ -640,8 +655,8 @@ body.ty-on{overflow:hidden}body.ty-on .sticky{display:none}
 }
 
 {
-  const ty=document.getElementById("thanks"),wa=document.getElementById("tywa"),single=wa.getAttribute("href");
-  const show=()=>{const h=location.hash;const on=h==="#thanks"||h==="#thanks-card";ty.hidden=!on;document.body.classList.toggle("ty-on",on);wa.href=h==="#thanks-card"?wa.dataset.card:single};
+  const ty=document.getElementById("thanks"),hint=document.getElementById("tyhint");
+  const show=()=>{const h=location.hash;const on=h==="#thanks"||h==="#thanks-card";ty.hidden=!on;document.body.classList.toggle("ty-on",on);hint.textContent=h==="#thanks-card"?"הכרטיסייה שלך: שלושת הערבים.":"מגיעה לערב שבחרת בתשלום."};
   addEventListener("hashchange",show);show();
 }
 </script>
